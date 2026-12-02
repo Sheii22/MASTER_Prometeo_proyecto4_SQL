@@ -37,18 +37,6 @@ FROM aircrafts_data;
 
 -- 4. Con el resultado anterior visualizado previamente, escribe una consulta que extraiga los identificadores de vuelo que han volado con un Boeing 737. (Código Modelo Avión = 733)
 
--- VERSIÓN A)
--- Consulta: "identificadores de vuelo" = "flight_id". Condición para las tuplas de la nueva tabla: "han volado con un Boeing 737" = "  model = 'Boeing 737'  ". Como en el SELECT y en la condición WHERE estoy utilizando atributos/ columnas de tablas diferentes, uno ambas tablas mediante un JOIN. Nota: cómo se conectan ambas tablas a través de su clave común: "ON flights.aircraft_code = aircrafts_data.aircraft_code"
-
-SELECT flights.flight_id
-
-FROM  flights JOIN aircrafts_data 
-  ON flights.aircraft_code = aircrafts_data.aircraft_code
-
-WHERE aircrafts_data.model = 'Boeing 737-300';
--- En la base de datos de demostración, el modelo no es exactamente 'Boeing 737', sino 'Boeing 737-300'.
-
--- VERSIÓN B)
 -- Consulta: utilizo el dato "Código Modelo Avión = 733" para la columna aircraft_code de la tabla flights. De manera que no me hace falta hacer un JOIN para unir ambas tablas.
 
 SELECT flight_id
